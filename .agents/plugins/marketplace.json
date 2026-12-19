@@ -1,0 +1,21 @@
+{
+  "name": "yogur-threatsmith",
+  "interface": {
+    "displayName": "ThreatSmith"
+  },
+  "plugins": [
+    {
+      "name": "threatsmith",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/yogur/threatsmith.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    }
+  ]
+}

@@ -1,17 +1,4 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+.DS_Store
 
-.ruff_cache/
-
-.pytest_cache
-
-.cursor
-
-venv/
-.venv/
-.env
+# Local skill test workspaces (skill-creator)
+*-workspace/

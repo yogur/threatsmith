@@ -1,0 +1,4 @@
+interface:
+  display_name: "4QF + STRIDE"
+  short_description: "Threat model with the Four Question Framework and STRIDE"
+  default_prompt: "Use $4qf-stride to threat model this system."

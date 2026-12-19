@@ -1,0 +1,4 @@
+interface:
+  display_name: "PASTA"
+  short_description: "Risk-centric threat model with PASTA"
+  default_prompt: "Use $pasta to run a risk-centric threat model of this system."

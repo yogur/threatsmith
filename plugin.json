@@ -1,0 +1,25 @@
+{
+  "name": "threatsmith",
+  "version": "0.4.0",
+  "description": "Threat modeling skills for Codex: Four Question Framework with STRIDE, and PASTA.",
+  "author": {
+    "name": "yogur"
+  },
+  "repository": "https://github.com/yogur/threatsmith",
+  "license": "MIT",
+  "keywords": ["security", "threat-modeling", "stride", "pasta", "appsec", "owasp"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ThreatSmith",
+    "shortDescription": "Threat model systems from code, design docs, or conversation",
+    "longDescription": "Threat model a system with the Four Question Framework and STRIDE, or with the risk-centric PASTA methodology, producing per-stage markdown deliverables grounded in the code or design. Works on a single repository, several repositories that form one system, or a design that is not built yet.",
+    "developerName": "yogur",
+    "category": "Security",
+    "capabilities": ["Read", "Write", "Git"],
+    "defaultPrompt": [
+      "Threat model this repository.",
+      "What can go wrong with this design?",
+      "Run a PASTA threat model and prioritize the risks."
+    ]
+  }
+}

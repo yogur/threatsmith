@@ -1,0 +1,11 @@
+{
+  "name": "threatsmith",
+  "version": "0.4.0",
+  "description": "Threat modeling skills for coding agents: Four Question Framework with STRIDE, and PASTA.",
+  "author": {
+    "name": "yogur"
+  },
+  "repository": "https://github.com/yogur/threatsmith",
+  "license": "MIT",
+  "keywords": ["security", "threat-modeling", "stride", "pasta", "appsec", "owasp"]
+}
