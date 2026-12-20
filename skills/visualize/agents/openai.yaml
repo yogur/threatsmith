@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visualize Threat Model"
+  short_description: "Turn a threat model into an interactive HTML report"
+  default_prompt: "Use $visualize to turn the threat model in threatmodel/ into a self-contained interactive HTML report."

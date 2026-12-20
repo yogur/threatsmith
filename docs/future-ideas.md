@@ -6,9 +6,13 @@ product requirements documents (v0.2, v0.3, and the unfinished v0.4 skills branc
 
 ## Skills
 
-- **Report consolidation.** A separate skill that merges the per-stage deliverables of either
-  methodology into a single report with an executive summary, key findings, and a roadmap. The
-  methodology skills deliberately stop at per-stage files.
+- **Visual identity for `visualize`.** Compare reports from real assessments before settling on a
+  color palette, typography, component shapes, connector styles, icons, illustrations, branding
+  and light or dark themes. Check which choices help reviewers recognize flows and controls
+  across systems. Consider distilling a useful report into a sanitized example for the skill.
+- **Written report consolidation.** Explore a standalone narrative report with an executive
+  summary, key findings and a roadmap for readers who need a document alongside the interactive
+  HTML report.
 - **Threat-model-aware change review.** Review a diff or pull request against an existing threat
   model. It would report threats the model does not yet cover, required mitigations the change
   skips, and existing controls the change weakens, each tied to both the code and the model. It

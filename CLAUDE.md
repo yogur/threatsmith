@@ -9,11 +9,13 @@ runtime code. The repository contains plugin manifests, the skills, and document
 .agents/plugins/marketplace.json                  Codex marketplace
 skills/<name>/SKILL.md                            Skill entry point: frontmatter + overview
 skills/<name>/references/NN-<stage>.md            One guide per methodology stage, read when reached
+skills/visualize/references/*.md                  Model interpretation and report design
 skills/<name>/agents/openai.yaml                  Codex display metadata
 docs/future-ideas.md                              Parked ideas and the longer-term vision
 ```
 
-Skills: `4qf-stride` (Four Question Framework + STRIDE) and `pasta` (PASTA).
+Use `4qf-stride` (Four Question Framework + STRIDE) or `pasta` (PASTA) to create a model.
+Use `visualize` to turn an existing model into an interactive offline HTML report.
 
 ## Writing Skills
 
@@ -32,10 +34,10 @@ Skills: `4qf-stride` (Four Question Framework + STRIDE) and `pasta` (PASTA).
 - **Progressive disclosure.** Keep `SKILL.md` short. Stage detail lives in `references/` and is read
   when the agent reaches that stage.
 - **Stable outputs.** Deliverable file names, the provenance header, and ID prefixes (`T-`, `M-`,
-  `V-`, `AS-`, `C-`) are what future skills (consolidation, change review, incremental updates)
-  will build on. Change them deliberately.
-- **No consolidation step.** The methodology skills stop at per-stage deliverables. Merging them
-  into one report is reserved for a separate future skill.
+  `V-`, `AS-`, `C-`) support `visualize` and future change review and incremental updates.
+  Change them deliberately.
+- **Separate reporting.** The methodology skills stop at per-stage deliverables. Keep HTML
+  generation in `visualize` and leave the source Markdown unchanged.
 - **OWASP lists.** List names only, with edition years. Verify them against OWASP's own pages, not
   from memory, because agents often remember older editions. When OWASP publishes a new edition,
   update both skills. The editions below were last checked on 2026-12-19:

@@ -16,7 +16,8 @@
 ThreatSmith is a set of threat modeling skills for coding agents. It works as a plugin for both
 Claude Code and Codex. The skills guide an agent through an established methodology, and the agent
 does the analysis directly against your code, your design documents, or a conversation with you.
-The result is a structured threat model written as markdown next to the code.
+The result is a structured threat model written as markdown next to the code. Use `visualize`
+to turn those files into an interactive HTML report for review.
 
 The skills describe what a strong threat model covers and why. They leave the agent room to adapt
 the process to the system in front of it, whether that is a small service, a feature still on
@@ -24,10 +25,11 @@ paper, or several repositories that together make up one system.
 
 ## Skills
 
-| Skill | Methodology | Deliverables |
+| Skill | Purpose | Deliverables |
 |---|---|---|
 | `4qf-stride` | The [Four Question Framework](https://github.com/adamshostack/4QuestionFrame), with [STRIDE](https://en.wikipedia.org/wiki/STRIDE_model) for finding threats. Lighter and faster; the default choice. | System model, threat identification, mitigations, validation |
 | `pasta` | [PASTA](https://handbook.gitlab.com/handbook/security/product-security/security-platforms-architecture/application-security/threat-modeling/#pasta-stages) (Process for Attack Simulation and Threat Analysis). Risk-centric and deeper, with attack trees, scored vulnerabilities, and a remediation roadmap tied to business impact. | Objectives, technical scope, decomposition, threat analysis, vulnerability analysis, attack modeling, risk and impact analysis |
+| `visualize` | Explore an existing model from either methodology. Follow a risk from an architecture diagram to its evidence and controls. | One self-contained `threatmodel.html` file |
 
 ## Install in Claude Code
 
@@ -53,7 +55,7 @@ run `codex plugin marketplace upgrade yogur-threatsmith`.
 
 ## Usage
 
-Ask for a threat model in your own words, or name the skill:
+Ask for a threat model in your own words or name the skill.
 
 ```text
 Threat model this repository.
@@ -76,6 +78,19 @@ findings carry stable IDs, such as `T-04` and `M-02`, that tickets and reviews c
 Committing `threatmodel/` gives coding agents and reviewers the security context of the system:
 trust boundaries, sensitive data, known threats, and required controls. Point to it from your
 `AGENTS.md` or `CLAUDE.md` so that agents planning or reviewing changes read it.
+
+### Visualize an existing model
+
+Run `/threatsmith:visualize` in Claude Code or `$visualize` in Codex. You can also ask in plain
+language, for example, “Turn the assessment in threatmodel/pasta/ into an interactive briefing
+for the checkout team.”
+
+Open `threatmodel.html` beside the stage files in a browser. It works offline. Select a component
+or data flow to see related findings alongside the diagram, or start from a threat and locate it
+on the map. Search the lists for a finding ID to follow a review comment back to its evidence.
+
+Run the skill again after updating the Markdown. The report is a snapshot and can contain
+sensitive architecture and risk details. Check the intended audience before sharing it.
 
 ## Earlier versions
 
