@@ -17,7 +17,7 @@ ThreatSmith is a set of threat modeling skills for coding agents. It works as a 
 Claude Code and Codex. The skills guide an agent through an established methodology, and the agent
 does the analysis directly against your code, your design documents, or a conversation with you.
 The result is a structured threat model written as markdown next to the code. Use `visualize`
-to turn those files into an interactive HTML report for review.
+to help engineers and stakeholders explore the system, its risks and the proposed responses.
 
 The skills describe what a strong threat model covers and why. They leave the agent room to adapt
 the process to the system in front of it, whether that is a small service, a feature still on
@@ -85,9 +85,10 @@ Run `/threatsmith:visualize` in Claude Code or `$visualize` in Codex. You can al
 language, for example, “Turn the assessment in threatmodel/pasta/ into an interactive briefing
 for the checkout team.”
 
-Open `threatmodel.html` beside the stage files in a browser. It works offline. Select a component
-or data flow to see related findings alongside the diagram, or start from a threat and locate it
-on the map. Search the lists for a finding ID to follow a review comment back to its evidence.
+Open `threatmodel.html` beside the stage files in a browser. It works offline. Start with
+**Overview** for the main risks and priorities. In **Explore**, select a component, flow or trust
+boundary to see its details in a panel beside the diagram. Follow links into **Threats** and
+**Controls** for evidence and decisions, or search by ID and jump back to the affected flow.
 
 Run the skill again after updating the Markdown. The report is a snapshot and can contain
 sensitive architecture and risk details. Check the intended audience before sharing it.

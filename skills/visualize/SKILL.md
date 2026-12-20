@@ -11,10 +11,19 @@ description: >
 
 # Visualize a threat model
 
-Help a reviewer regain context quickly. Let them follow one important risk from a plain-language
-summary to the affected flow, the controls and the evidence without hunting across stage files.
+Help people understand, explore and explain a system's security architecture without piecing it
+together from several files. Someone seeing the system for the first time and someone switching
+between teams should both be able to find their bearings quickly.
 
-## Ground the report
+Give product stakeholders and engineering managers a concise account of business impact and
+priorities. Help software and product engineers locate the flows they own and the work proposed
+there. Let security engineers inspect trust changes, challenge assumptions and trace conclusions
+to evidence. Connect these perspectives in one artifact so people can use it together.
+
+Present the existing assessment faithfully. Leave new threat discovery, risk scoring and
+verification against the live system to a separate assessment.
+
+## Read the existing model
 
 Read the requested Markdown files or look in `threatmodel/` and its methodology subdirectories.
 Use the scope and provenance headers to identify one assessment. Ask which to use if several
@@ -26,22 +35,41 @@ methodology. Preserve IDs, source references, decisions, assumptions and open qu
 conflicts and missing coverage. With a partial model, present what exists and identify missing
 stages. An empty list of findings can mean the analysis has yet to happen.
 
-## Compose the artifact
+## Design for progressive disclosure
+
+Read [Designing the interactive report](references/experience.md) before composing the page.
+Use four familiar views to reveal three levels of detail. Keep the path between levels visible.
+
+- **System level · Overview.** Give a 30-second briefing. Show what the system does, what it
+  protects, where the main risks arise, and which actions or unanswered questions matter most.
+  Link each priority to the affected area or finding.
+- **Element level · Explore.** Build an interactive architecture or data flow diagram beside a
+  persistent details panel. Stack them on narrow screens. Selecting a component, connection or
+  trust boundary updates the panel with its security properties, threats and controls. Place
+  markers where risks and protections apply. Selecting a threat or control in the panel
+  highlights its affected paths on the diagram. Keep the map in place while the reader explores.
+  Use hover only for optional previews.
+- **Finding level · Threats and Controls.** Provide searchable, filterable records. Expand a
+  record to show the scenario or protection, impact, evidence, uncertainties and decisions.
+  Link threats to controls and back. Let readers open a record from the panel, locate it on the
+  map from either list, and return to their previous selection and filters.
+
+Keep these interactions consistent while tailoring the visual design to the system. Use linked
+sections or separate views as space warrants. Omit views that lack source material and explain
+the gaps in Overview. When the source cannot support a diagram, show the documented relationships
+as a linked list and say what information is missing.
+
+## Build a portable artifact
 
 Write one `threatmodel.html` beside the selected stage files unless the user specifies a different
 destination. When refreshing a report, regenerate from the Markdown. Identify any existing file
 you intend to replace and preserve unrelated work.
 
-Use [Designing the review](references/experience.md) for the interaction and visual conventions.
-Start with **Overview** for the briefing, **Explore** for the interactive map and contextual panel,
-and **Threats** and **Controls** for the searchable detail. Adapt these views to the material.
-Omit empty views and explain the gaps in the overview. Give a reader a way to challenge the
-summary by tracing it back to the evidence.
-
-Draw from the source diagrams and text. Redesign the presentation for the system while preserving
-the meaning of flows and trust boundaries. Prefer native HTML, CSS and inline SVG where practical
-for styling flexibility, interactivity and portability. Use other rendering techniques or
-diagramming libraries when they produce a better result.
+Design the diagrams with the same care as the rest of the page. Make trust crossings, direction
+and labels easy to follow at a glance. Split crowded maps by workflow while keeping names and
+navigation consistent. Preserve the meaning of the original diagrams and text. Prefer native
+HTML, CSS and inline SVG where practical for styling flexibility, interactivity and portability.
+Use other rendering techniques or diagramming libraries when they produce a better result.
 
 Keep the file usable offline. Embed required styles, scripts, fonts and graphics. Avoid network
 requests, external dependencies and remote rendering services. Keep the briefing and essential
@@ -57,11 +85,11 @@ data. Keep the artifact local unless the user asks to share it.
 Reconcile IDs, counts and links with the stages. Check that every finding and decision remains
 reachable, that a proposed control cannot look deployed and that gaps cannot look like zero risk.
 
-When a browser is available, open the file offline and inspect it at laptop and narrow widths.
-Follow a risk from the overview to its location, open its evidence, follow a related control
-and return. Search by ID and confirm unrelated findings disappear. Try a flow, a filter and a
-reset where applicable. Check for clipped labels, misleading connectors, keyboard access, broken
-links, console errors and network requests.
-Fix problems and recheck. Otherwise inspect the markup and references and disclose the limits.
+When a browser is available, open the file offline at laptop and narrow widths. Follow a
+priority into Explore. Select a flow and check that its panel, map highlight and linked records
+agree. Open a threat, follow a control, then go back and check that the original context returns.
+Search by ID, try a link to a filtered-out record and reset the view. Check keyboard access,
+readability, connector placement, console errors and network requests. Fix problems and recheck.
+Otherwise inspect the markup and references and disclose the limits.
 
 Return the artifact location, scope and any material uncertainties or checks left unverified.

@@ -16,7 +16,7 @@ Keep ambiguous matches visible as unresolved references. Two repositories can bo
 - Follow the threat-to-mitigation map in `03-mitigations.md`. Show existing coverage (covered,
   partially covered or uncovered), the decision (mitigate, eliminate, transfer or accept), and
   any proposed `M-` work separately. One change may address several threats.
-- Use `04-validation.md` for review gaps, corrections and open questions. A verdict of
+- Use `04-validation.md` for gaps in the assessment, corrections and open questions. A verdict of
   "sufficient" assesses the model's quality. It says nothing by itself about release readiness.
 
 ## PASTA
@@ -40,7 +40,7 @@ repository and file location, design section or attributed statement when availa
 references that still make sense offline. Carry through scope, dates, revisions and local-change
 warnings from the headers. Flag inconsistent revisions or conflicting conclusions where they matter.
 
-Distinguish deployed behavior, implementation evidence, design commitments and proposals. For
-example, when a tenant check is documented for interactive exports and the scheduled path is
-unexamined, show the check on the interactive path. Label the other path "not assessed". Painting
-the entire service green would conceal the question a reviewer needs to ask.
+Distinguish deployed behavior, implementation evidence, design commitments and proposals. Carry
+the distinction into the overview, diagram and individual records. For example, if a team accepts
+a risk for a pilot and proposes a fix before wider rollout, show the acceptance, its limits and
+the proposed work together. Neither decision establishes that the control is in place.
