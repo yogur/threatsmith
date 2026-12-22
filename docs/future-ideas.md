@@ -10,6 +10,9 @@ product requirements documents (v0.2, v0.3, and the unfinished v0.4 skills branc
   color palette, typography, component shapes, connector styles, icons, illustrations, branding
   and light or dark themes. Check which choices help reviewers recognize flows and controls
   across systems. Consider distilling a useful report into a sanitized example for the skill.
+- **Search and filtering in `visualize`.** The report relies on links, anchors and the browser's
+  own find for now. Add in-page search and filters if readers need them, for example to list
+  every uncovered threat or accepted risk in a large model.
 - **Written report consolidation.** Explore a standalone narrative report with an executive
   summary, key findings and a roadmap for readers who need a document alongside the interactive
   HTML report.

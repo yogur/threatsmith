@@ -1,20 +1,21 @@
 # Designing the interactive report
 
 Give the reader two ways in. Someone new to the system can start with its architecture. Someone
-investigating a specific finding can search for its ID and jump directly to the affected flow.
+following up on a specific finding can open it from a link and jump directly to the affected flow.
 Both paths should lead to the same evidence and decisions.
 
 ## Overview
 
 Aim for a first screen a stakeholder can explain to a colleague after 30 seconds. Name the system,
-its users, the operation or data at stake and the scope. Summarize the most important consequences
-in everyday language. Pair each with its cause, the proposed response and a link to inspect it.
-If the assessment answers a decision question, include its conditions. Highlight unresolved
-questions that could change that decision.
+its users, the operation or data at stake and the scope. Restate the most important consequences
+the model describes in everyday language. Pair each with its cause, the proposed response and a
+link to inspect it. If the assessment answers a decision question, include its conditions and the
+open questions the model ties to it.
 
-Use a small architecture sketch to orient readers when it adds clarity. Put the model date and
-scope in sight and keep per-repository revisions and sources one action away. Keep counts secondary,
-label what they count and avoid creating a score from finding totals.
+Use a small architecture sketch to orient readers when it adds clarity. Put the model date, the
+report's generation date and the scope in sight, and keep per-repository revisions and sources
+one action away. Keep counts secondary, label what they count and avoid creating a score from
+finding totals.
 
 ## Explore
 
@@ -41,7 +42,8 @@ consistent names. Give each additional diagram a distinct question to answer.
 ### Coordinate the diagram and panel
 
 Put the most useful facts and links at the top of the panel. Expand longer explanations and
-source references on demand. Adapt these contents to the available evidence.
+source references on demand. Adapt these contents to the available evidence: show the fields
+the model documents and leave out the rest rather than filling the panel with placeholders.
 
 | Selection | What the panel shows |
 |---|---|
@@ -59,21 +61,21 @@ documented relationships and dim unrelated detail without hiding the surrounding
 Provide a clear selection reset. Keep essential information available without hover or popups.
 
 Place threat and control markers on the specific paths, boundaries or components they affect.
-Let readers switch overlays if showing both at once would obscure the diagram. Keep findings
-with uncertain locations in the list and explain the uncertainty.
+If markers would crowd the diagram, split or simplify the map. Keep findings without a
+documented location in the list rather than guessing a spot on the map.
 
 For example, suppose a service supports interactive and scheduled exports. Only the interactive
 path has a documented tenant check. Mark the check on that path. Selecting the scheduled flow
-should reveal that coverage is unknown, with a link to the relevant open question. Selecting the
+should show no such check, with a link to the open question the model raises about it. Selecting the
 check from Controls should highlight only the interactive path. This distinction would disappear
 if the entire service were marked protected.
 
 ## Threats and Controls
 
 Make lists or tables easy to scan. Lead with ID, plain-language title, affected area and the
-status or priority that helps the reader decide what to open. Support search by ID and text,
-filters appropriate to the model and a visible reset. Distinguish an empty search result from
-missing analysis. Relate records by documented links, even when many findings share a severity.
+status or priority that helps the reader decide what to open. Order or group records by the
+model's own status or priority. Relate records by documented links, even when many findings share
+a severity.
 
 - **Threats.** Expand into scenario, impact, evidence, uncertainty, existing coverage, decision
   and proposed actions. Keep supporting vulnerabilities and documented PASTA scenarios accessible.
@@ -81,10 +83,11 @@ missing analysis. Relate records by documented links, even when many findings sh
   gaps, related threats and, where documented, priority, effort and how to verify the change.
   Keep accepted, transferred and eliminated risks visible with the original rationale.
 
-Open the exact record from a diagram marker or panel link, expanding it and bringing it into view
-even if filters would hide it. Preserve the previous view, filters, selection and scroll position
-for the return trip. From a record with a known location, offer a direct route back to that spot
-on the map. A reader should never have to search again to resume the same investigation.
+Give every record an anchor, and reflect what is open or selected in the URL fragment. The
+browser's back button then returns the reader to where they were, and a link to a finding can be
+pasted into a ticket. Opening a record from a diagram marker or panel link should expand it and
+bring it into view. From a record with a known location, offer a link that shows it on the map.
+A reader should never have to hunt again to resume the same investigation.
 
 ## Visual quality
 

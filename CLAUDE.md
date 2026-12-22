@@ -37,7 +37,8 @@ Use `visualize` to turn an existing model into an interactive offline HTML repor
   `V-`, `AS-`, `C-`) support `visualize` and future change review and incremental updates.
   Change them deliberately.
 - **Separate reporting.** The methodology skills stop at per-stage deliverables. Keep HTML
-  generation in `visualize` and leave the source Markdown unchanged.
+  generation in `visualize`, which summarizes and presents a model without adding facts to it, and
+  leave the source Markdown unchanged.
 - **OWASP lists.** List names only, with edition years. Verify them against OWASP's own pages, not
   from memory, because agents often remember older editions. When OWASP publishes a new edition,
   update both skills. The editions below were last checked on 2026-12-19:

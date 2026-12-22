@@ -15,8 +15,10 @@ Keep ambiguous matches visible as unresolved references. Two repositories can bo
   attention even when its evidence needs checking.
 - Follow the threat-to-mitigation map in `03-mitigations.md`. Show existing coverage (covered,
   partially covered or uncovered), the decision (mitigate, eliminate, transfer or accept), and
-  any proposed `M-` work separately. One change may address several threats.
-- Use `04-validation.md` for gaps in the assessment, corrections and open questions. A verdict of
+  any proposed `M-` work with its priority separately. One change may address several threats.
+- Use `04-validation.md` for gaps in the assessment, corrections and open questions. Show each
+  validation finding on the records it names as well as among the gaps. Otherwise a threat
+  marked covered still looks covered after validation questioned its control. A verdict of
   "sufficient" assesses the model's quality. It says nothing by itself about release readiness.
 
 ## PASTA
@@ -29,16 +31,33 @@ Keep ambiguous matches visible as unresolved references. Two repositories can bo
   Keep a ruled-out threat discoverable without counting it as an open vulnerability.
 - Use `06-attack-modeling.md` for documented scenarios (`AS-`), prerequisites and supporting
   findings (`V-`). Preserve alternatives and required combinations when simplifying a tree.
-- Take business impact, likelihood, risk, decisions and prioritized countermeasures (`C-`) from
-  `07-risk-and-impact-analysis.md`. Keep CVSS attached to the vulnerability and business risk
-  attached to the scenario. Label residual risk after proposed work as projected.
+- Take business impact, likelihood, risk, decisions and countermeasures (`C-`) with their
+  roadmap tiers from `07-risk-and-impact-analysis.md`. Keep CVSS attached to the vulnerability
+  and business risk attached to the scenario. Keep residual risk tied to the proposed work it
+  assumes, so it cannot read as the current state.
+
+## Models from other sources
+
+A model written by hand or produced by another tool rarely has the same stages or IDs. Map what
+fits the same concepts: scope, components and flows, trust boundaries, threats, controls,
+decisions and open questions. Keep the source's own identifiers, or refer to records by section
+and title when it has none. Invented IDs that look like ThreatSmith's would seem authoritative
+and match nothing in tickets or the source. Tell the user what you could not map.
 
 ## Evidence and gaps
 
 Keep source pointers near the claims they support. Include the stage and finding ID, plus
-repository and file location, design section or attributed statement when available. Use readable
-references that still make sense offline. Carry through scope, dates, revisions and local-change
-warnings from the headers. Flag inconsistent revisions or conflicting conclusions where they matter.
+repository and file location, design section or attributed statement when available. Carry
+through scope, dates, revisions and local-change warnings from the headers. Tell the user about
+inconsistent revisions or conflicting conclusions.
+
+Link code references to the repository's remote at the revision the model records. The link
+then keeps working when the report is published as an artifact or sent to another team, and the
+lines match what the assessment saw. Derive the web address from each repository's git remote,
+removing any credentials embedded in it, and open source links in a new tab with
+`rel="noopener noreferrer"`. Keep the header's note about uncommitted changes beside the links it
+affects. Where the remote or revision is unknown, keep a readable text pointer and mention it to
+the user. Local paths break as soon as the file leaves the checkout.
 
 Distinguish deployed behavior, implementation evidence, design commitments and proposals. Carry
 the distinction into the overview, diagram and individual records. For example, if a team accepts

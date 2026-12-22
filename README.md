@@ -88,10 +88,13 @@ for the checkout team.”
 Open `threatmodel.html` beside the stage files in a browser. It works offline. Start with
 **Overview** for the main risks and priorities. In **Explore**, select a component, flow or trust
 boundary to see its details in a panel beside the diagram. Follow links into **Threats** and
-**Controls** for evidence and decisions, or search by ID and jump back to the affected flow.
+**Controls** for evidence and decisions, and jump from any finding back to the affected flow.
 
-Run the skill again after updating the Markdown. The report is a snapshot and can contain
-sensitive architecture and risk details. Check the intended audience before sharing it.
+Source references link to each repository at the revision the model records, so they keep
+working if you publish the report as an artifact or send it to another team. The report is a
+snapshot and shows when it was generated. It summarizes the model and adds no findings or
+scores of its own, so to change what it says, update the Markdown and run the skill again. It can
+contain sensitive architecture and risk details, so check the intended audience before sharing it.
 
 ## Earlier versions
 

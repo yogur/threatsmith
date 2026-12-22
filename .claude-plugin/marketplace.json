@@ -7,7 +7,7 @@
     {
       "name": "threatsmith",
       "source": "./",
-      "description": "Threat modeling skills for coding agents: Four Question Framework with STRIDE, and PASTA.",
+      "description": "Threat modeling skills for coding agents: Four Question Framework with STRIDE, PASTA, and interactive HTML reports of the resulting models.",
       "category": "security"
     }
   ]
